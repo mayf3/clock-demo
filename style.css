@@ -11,17 +11,18 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    padding-block: 64px;
 }
 
 .container {
+    position: relative;
     width: 100%;
     max-width: 800px;
     padding: 20px;
 }
 
 .clock-wrapper {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(28, 17, 85, 0.12);
     backdrop-filter: blur(10px);
     border-radius: 20px;
     padding: 60px 40px;
@@ -63,7 +64,7 @@ body {
 
 .date {
     font-size: 24px;
-    color: #f0f0f0;
+    color: #fff;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
     letter-spacing: 2px;
 }
@@ -90,5 +91,56 @@ body {
 
     .date {
         font-size: 16px;
+    }
+}
+
+.view-link {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    margin: auto;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 24px;
+    color: white;
+    background: rgb(13 10 48 / 35%);
+    font: 500 14px/20px system-ui, sans-serif;
+    text-decoration: none;
+}
+
+.view-link::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--preview, #28234f);
+}
+
+.view-link:hover {
+    background: rgb(13 10 48 / 60%);
+}
+
+.view-link:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clock-wrapper, .time {
+        animation: none;
+    }
+}
+
+@media (max-height: 450px) {
+    .clock-wrapper {
+        padding-block: 16px;
+    }
+
+    .time {
+        margin-bottom: 10px;
     }
 }
