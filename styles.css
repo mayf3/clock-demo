@@ -1,0 +1,57 @@
+@import url("./style.css");
+
+/* Dark view. Keep the original stylesheet name usable by existing markup. */
+body {
+    --preview: linear-gradient(135deg, #667eea, #764ba2);
+    background: linear-gradient(140deg, #11102c, #2d2859, #201f39);
+    font-family: Verdana, sans-serif;
+}
+
+.container {
+    max-width: none;
+    padding-inline: min(5vw, 24px);
+}
+
+.clock-wrapper {
+    width: fit-content;
+    min-width: min(90vw, 32rem);
+    margin-inline: auto;
+    padding: clamp(24px, 4vw, 42px) min(4vw, 64px);
+    background: rgb(255 255 255 / 6%);
+    border-color: rgb(255 255 255 / 12%);
+    box-shadow: 0 12px 36px #08071855;
+    animation: none;
+}
+
+.time {
+    font-size: min(14vw, 8rem);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 18px #ffffff55;
+    animation: none;
+}
+
+.date {
+    font-size: clamp(0.9rem, 4vw, 1.5rem);
+    color: #e3e2f5;
+    letter-spacing: 0.06em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .clock-wrapper {
+        transition: transform 200ms ease-out;
+    }
+
+    .clock-wrapper:hover {
+        transform: scale(1.02);
+    }
+}
+
+@media (max-height: 450px) {
+    .clock-wrapper {
+        padding-block: 16px;
+    }
+
+    .time {
+        font-size: min(14vw, 24vh);
+    }
+}
